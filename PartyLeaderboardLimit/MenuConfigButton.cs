@@ -12,7 +12,7 @@ namespace PartyLeaderboardLimit
         {
             _partyFlowCoordinator = BeatSaberUI.CreateFlowCoordinator<PartyFlowCoordinator>();
 
-            _menuButton = new MenuButton("PartyLeaderboardLimit", OpenMenu);
+            _menuButton = new MenuButton("Party Leaderboard Limit", OpenMenu);
 
             MenuButtons.Instance.RegisterButton(_menuButton);
             //Plugin.Log.Info("menu button created");
