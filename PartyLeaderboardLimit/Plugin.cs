@@ -51,7 +51,7 @@ public class Plugin
     }
 
     [HarmonyPrefix]
-    public static bool Prefix(LocalLeaderboardsModel instance, string leaderboardId, LocalLeaderboardsModel.LeaderboardType leaderboardType, string playerName, int score, bool fullCombo)
+    public static bool Prefix(LocalLeaderboardsModel __instance, string leaderboardId, LocalLeaderboardsModel.LeaderboardType leaderboardType, string playerName, int score, bool fullCombo)
     {
         //Log.Info("TEST: Prefix called");
             if (leaderboardType == LocalLeaderboardsModel.LeaderboardType.Daily ) //  skip the daily leaderboard
@@ -60,7 +60,7 @@ public class Plugin
                 return true;
             }
             
-            LocalLeaderboardsModel.LeaderboardData leaderboardData = instance.GetLeaderboardData(leaderboardId, leaderboardType);
+            LocalLeaderboardsModel.LeaderboardData leaderboardData = __instance.GetLeaderboardData(leaderboardId, leaderboardType);
             List<int> nameArr = [];
             if (leaderboardData != null)
             {
