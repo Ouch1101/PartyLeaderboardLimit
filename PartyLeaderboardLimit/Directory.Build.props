@@ -11,7 +11,7 @@
     <GameVersion>1.40.8</GameVersion>
     <Description>Mod that limits amount of each name's scores on party leaderboards</Description>
     <!--<PluginIcon></PluginIcon>-->
-    <!--<ProjectSource></ProjectSource>-->
+    <ProjectSource>https://github.com/Ouch1101/PartyLeaderboardLimit</ProjectSource>
     <!--<ProjectHome></ProjectHome>-->
     <!--<DonateUrl></DonateUrl>-->
   </PropertyGroup>

@@ -4,7 +4,6 @@ using IPA.Loader;
 using IpaLogger = IPA.Logging.Logger;
 using System.Reflection;
 using System.Collections.Generic;
-using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Util;
 using IPA.Config.Stores;
 using Config = IPA.Config.Config;
@@ -16,9 +15,9 @@ namespace PartyLeaderboardLimit;
     new[] {typeof(string), typeof(LocalLeaderboardsModel.LeaderboardType), typeof(string), typeof(int), typeof(bool)})]
 public class Plugin
 {
-    internal static IpaLogger Log { get; private set; } = null!;
-    private Harmony _harmony;
-    private Assembly _executingAssembly = Assembly.GetExecutingAssembly();
+    private static IpaLogger Log { get; set; } = null!;
+    private readonly Harmony _harmony;
+    private readonly Assembly _executingAssembly = Assembly.GetExecutingAssembly();
     private MenuConfigButton _menuConfigButton = null!;
     public static PluginConfig Config { get; private set; } = null!;
     
@@ -34,7 +33,7 @@ public class Plugin
     [OnStart]
     public void OnApplicationStart()
     {
-        //Log.Info("TEST: appstart");
+        //Log.Info("TEST: app start");
         Log.Debug("OnApplicationStart");
         _harmony.PatchAll(_executingAssembly);
         _menuConfigButton = new MenuConfigButton();
@@ -45,14 +44,14 @@ public class Plugin
     [OnExit]
     public void OnApplicationQuit()
     {
-        //Log.Info("TEST: appquit");
+        //Log.Info("TEST: app quit");
         Log.Debug("OnApplicationQuit");
         _harmony.UnpatchSelf();
-        _menuConfigButton?.Dispose();
+        _menuConfigButton.Dispose();
     }
 
     [HarmonyPrefix]
-    public static bool Prefix(LocalLeaderboardsModel __instance, string leaderboardId, LocalLeaderboardsModel.LeaderboardType leaderboardType, string playerName, int score, bool fullCombo)
+    public static bool Prefix(LocalLeaderboardsModel instance, string leaderboardId, LocalLeaderboardsModel.LeaderboardType leaderboardType, string playerName, int score, bool fullCombo)
     {
         //Log.Info("TEST: Prefix called");
             if (leaderboardType == LocalLeaderboardsModel.LeaderboardType.Daily ) //  skip the daily leaderboard
@@ -61,7 +60,7 @@ public class Plugin
                 return true;
             }
             
-            LocalLeaderboardsModel.LeaderboardData leaderboardData = __instance.GetLeaderboardData(leaderboardId, leaderboardType);
+            LocalLeaderboardsModel.LeaderboardData leaderboardData = instance.GetLeaderboardData(leaderboardId, leaderboardType);
             List<int> nameArr = [];
             if (leaderboardData != null)
             {
@@ -73,8 +72,8 @@ public class Plugin
                     //Log.Info(scores[i]._score.ToString() + ":" + scores[i]._playerName);
                     if (scores[i]._playerName.Equals(playerName))
                     {
-                        //Log.Info("namearr add");
-                        if (nameArr != null) nameArr.Add(i);
+                        //Log.Info("name arr add");
+                        nameArr?.Add(i);
                     }
                 }
 
@@ -83,7 +82,7 @@ public class Plugin
                     while (nameArr.Count > Config.ScoreLimit) // remove all excess scores
                     {
                         //Log.Info("remove excess run");
-                        int nameIndex = nameArr[nameArr.Count - 1];
+                        int nameIndex = nameArr[^1];
 
                         List<LocalLeaderboardsModel.ScoreData> scores2 = leaderboardData._scores;
 
@@ -94,7 +93,7 @@ public class Plugin
                     if (nameArr.Count == Config.ScoreLimit) // deletes lowest score to make space for the new higher one
                     {
                         List<LocalLeaderboardsModel.ScoreData> scores2 = leaderboardData._scores;
-                        int nameIndex = nameArr[nameArr.Count - 1];
+                        int nameIndex = nameArr[^1];
                         if (scores2[nameIndex]._score < score)
                         {
                             scores2.RemoveAt(nameIndex);

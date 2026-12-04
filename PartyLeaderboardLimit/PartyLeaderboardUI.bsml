@@ -1,9 +1,8 @@
 ﻿<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
     xsi:noNamespaceSchemaLocation='https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd'>
 
-    <vertical spacing="2" pad="4" pref-width="60" vertical-fit="PreferredSize" horizontal-fit="PreferredSize" anchor-min-x="0.5" anchor-max-x="0.5"
-              anchor-min-y="1" anchor-max-y="1"
-              pivot-y="1" anchor-pos-y="-3">
+    <vertical spacing="2" pad="4" pref-width="60" vertical-fit="PreferredSize" horizontal-fit="PreferredSize" 
+              anchor-min-x="0.5" anchor-max-x="0.5" anchor-min-y="1" anchor-max-y="1" pivot-y="1" anchor-pos-y="-3">
 
         <text text="Party Leaderboard Limit" font-size="5" align="Center"/>
 

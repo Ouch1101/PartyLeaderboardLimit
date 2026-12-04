@@ -1,6 +1,4 @@
 ﻿using BeatSaberMarkupLanguage;
-using BeatSaberMarkupLanguage.Attributes;
-using BeatSaberMarkupLanguage.ViewControllers;
 using HMUI;
 
 namespace PartyLeaderboardLimit;
@@ -17,20 +15,20 @@ public class PartyFlowCoordinator : FlowCoordinator
             // Sets the title text in the top bar
             SetTitle("PartyLeaderboardLimit");
             showBackButton = true;
-            //Plugin.Log.Info("partyflowcoordinator first activation");
+            //Plugin.Log.Info("party flow coordinator first activation");
         }
 
         if (addedToHierarchy)
         {
             ProvideInitialViewControllers(_partyViewController);
-            //Plugin.Log.Info("partyflowcoordinator added to hierarchy");
+            //Plugin.Log.Info("party flow coordinator added to hierarchy");
         }
     }
 
     protected override void BackButtonWasPressed(ViewController topViewController)
     {
         BeatSaberUI.MainFlowCoordinator.DismissFlowCoordinator(this);
-        //Plugin.Log.Info("partyflowcoordinator back button pressed");
+        //Plugin.Log.Info("party flow coordinator back button pressed");
     }
 }
 

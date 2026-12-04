@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
 

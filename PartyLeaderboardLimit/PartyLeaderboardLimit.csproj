@@ -95,10 +95,10 @@
             <Private>False</Private>
         </Reference>
     </ItemGroup>
-
+    
     <ItemGroup>
       <None Remove="PartyLeaderboardUI.bsml" />
       <EmbeddedResource Include="PartyLeaderboardUI.bsml" />
     </ItemGroup>
-
+    
 </Project>
